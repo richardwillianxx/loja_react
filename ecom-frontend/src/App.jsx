@@ -13,6 +13,7 @@ import Login from './components/auth/Login'
 import PrivateRoute from './components/PrivateRoute'
 import Checkout from './components/checkout/Checkout'
 import Register from './components/auth/Register'
+import Footer from './components/auth/Footer'
 
 function App() {
 
@@ -33,6 +34,7 @@ function App() {
             <Route path='/register' element={ <Register/>}/>
           </Route>
       </Routes>
+      <Footer/>
     </Router>
     <Toaster/>
     </React.Fragment>

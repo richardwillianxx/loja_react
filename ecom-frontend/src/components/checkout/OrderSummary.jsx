@@ -3,7 +3,6 @@ import { formatPriceCalculation } from '../../utils/formatPrice'
 
 const OrderSummary = ({ totalPrice, cart, address, paymentMethod}) => {
     
-    
     const newCart = { ...cart };
 
     newCart.totalPrice = cart?.reduce(
@@ -14,58 +13,60 @@ const OrderSummary = ({ totalPrice, cart, address, paymentMethod}) => {
     <div className="container mx-auto px-4 mb-8">
      <div className="flex flex-wrap">
       <div className="w-full lg:w-8/12 pr-4">
-       <div className="space-y-4">
-        <div className="p-4 rounded-lg shadow-2xl shadow-gray-500">
-            <h2 className='text-2xl font-semibold mb-2'>Billing Address</h2>
+       <div className="space-y-6">
+        <div className="p-6 rounded-lg border border-gray-200 bg-white">
+            <h2 className='text-2xl font-semibold mb-4 text-gray-800'>Endereço de Cobrança</h2>
+            <div className="space-y-2 text-gray-600">
             <p>
-                <strong>Building Name: </strong>
+                <strong className="text-gray-700">Nome do edifício: </strong>
                 {address?.buildingName}
             </p>
             <p>
-                <strong>City: </strong>
+                <strong className="text-gray-700">Cidade: </strong>
                 {address?.city}
             </p>
             <p>
-                <strong>Street: </strong>
+                <strong className="text-gray-700">Rua: </strong>
                 {address?.street}
             </p>
             <p>
-                <strong>State: </strong>
+                <strong className="text-gray-700">Estado: </strong>
                 {address?.state}
             </p>
             <p>
-                <strong>Pincode: </strong>
+                <strong className="text-gray-700">Código Postal: </strong>
                 {address?.pincode}
             </p>
             <p>
-                <strong>Country: </strong>
+                <strong className="text-gray-700">País: </strong>
                 {address?.country}
             </p>
+            </div>
         </div>
-        <div className='p-4 rounded-lg shadow-2xl shadow-gray-500'>
-            <h2 className='text-2xl font-semibold mb-2'>
-                Payment Method
+        
+        <div className='p-6 rounded-lg border border-gray-200 bg-white'>
+            <h2 className='text-2xl font-semibold mb-4 text-gray-800'>
+                Método de pagamento
             </h2>
-            <p>
-                <strong>Method: </strong>
+            <p className="text-gray-600">
+                <strong className="text-gray-700">Método: </strong>
                 {paymentMethod}
             </p>
         </div>
 
-        <div className='p-4  rounded-lg  shadow-2xl shadow-gray-500 mb-6'>
-            <h2 className='text-2xl font-semibold mb-2'>Order Items</h2>
-            <div className='space-y-2'>
+        <div className='p-6 rounded-lg border border-gray-200 bg-white'>
+            <h2 className='text-2xl font-semibold mb-4 text-gray-800'>Itens do pedido</h2>
+            <div className='space-y-4'>
                 {cart?.map((item) => (
-                    <div key={item?.productId} className='flex items-center'>
+                    <div key={item?.productId} className='flex items-center gap-4 p-3 bg-gray-50 rounded-lg'>
                         <img src="https://placehold.co/100x100"
                         alt='Product'
-                        className='w-12 h-12 rounded-sm m-1'></img>
-                    <div className='text-gray-500'>
-                        <p>{item?.productName}</p>
-                        <p>
-                {item?.quantity} x ${item?.specialPrice} = ${
-                    formatPriceCalculation(item?.quantity, item?.specialPrice)
-                }
+                        className='w-16 h-16 rounded-lg object-cover'></img>
+                    <div className='text-gray-600'>
+                        <p className="font-medium text-gray-800">{item?.productName}</p>
+                        <p className="text-sm">
+                            {item?.quantity} x ${item?.specialPrice} = $
+                            {formatPriceCalculation(item?.quantity, item?.specialPrice)}
                         </p>
                     </div>
                     </div>
@@ -75,29 +76,27 @@ const OrderSummary = ({ totalPrice, cart, address, paymentMethod}) => {
        </div>
       </div>
 
+      <div className="w-full lg:w-4/12 mt-6 lg:mt-0">
+          <div className="rounded-lg border border-gray-200 bg-white p-6 space-y-4">
+            <h2 className="text-2xl font-semibold mb-4 text-gray-800">Resumo do pedido</h2>
 
-      <div className="w-full lg:w-4/12 mt-4 lg:mt-0">
-          <div className=" rounded-lg shadow-2xl shadow-gray-500 p-4 space-y-4">
-            <h2 className="text-2xl font-semibold mb-2">Order Summary</h2>
-
-            <div className="space-y-2">
-              <div className="flex justify-between">
-                <span>Products</span>
+            <div className="space-y-3">
+              <div className="flex justify-between text-gray-600">
+                <span>Produtos</span>
                 <span>${formatPriceCalculation(newCart.totalPrice, 1)}</span>
               </div>
-              <div className="flex justify-between">
-                <span>Tax (0%)</span>
+              <div className="flex justify-between text-gray-600">
+                <span>Imposto (0%)</span>
                 <span>$0.00</span>
               </div>
-              <div className="flex justify-between font-semibold">
-                <span>SubTotal</span>
+              <div className="border-t border-gray-200 pt-3 flex justify-between font-semibold text-gray-800">
+                <span>Subtotal</span>
                 <span>${formatPriceCalculation(newCart.totalPrice, 1)}</span>
               </div>
             </div>
         </div>
         </div>
     </div>
-
     </div>
   )
 }

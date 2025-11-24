@@ -1,5 +1,4 @@
 import { FaEnvelope, FaMapMarkedAlt, FaPhone } from "react-icons/fa";
-import backgroundImageEla from './../assets/eueela.jpg';
 
 const Contact = () => {
     return(

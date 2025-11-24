@@ -192,18 +192,20 @@ export const getUserAddresses = () => async (dispatch, getState) => {
         const mockAddresses = [
             {
                 id: 1,
-                street: "Rua Exemplo 123",
+                street: "Rua Humberto de luca, 245",
                 city: "São Paulo",
                 state: "SP",
-                zipCode: "01234-567",
+                pincode: "01234-567",
+                country: "Brasil",
                 isDefault: true
             },
             {
                 id: 2,
-                street: "Av. Teste 456",
-                city: "Rio de Janeiro",
-                state: "RJ",
-                zipCode: "04567-890",
+                street: "Av. João batista, 152",
+                city: "São Paulo",
+                state: "SP",
+                pincode: "04567-890",
+                country: "Brasil",
                 isDefault: false
             }
         ];
@@ -302,4 +304,11 @@ export const getUserCart = () => async (dispatch, getState) => {
             payload: "Failed to fetch cart",
         });
     }
+};
+
+export const clearCart = () => {
+    localStorage.removeItem("cartItems");
+    return {
+        type: "CLEAR_CART"
+    };
 };
